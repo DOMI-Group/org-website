@@ -9,38 +9,54 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  noIndex?: boolean;
 }
 
-const { title, description = 'DOMI Group — Democratizing enterprise-grade infrastructure through open collaboration and shared engineering knowledge.' } = Astro.props;
+const {
+  title,
+  description = 'DOMI Group is an open community focused on infrastructure, self-hosting, security, and shared engineering knowledge.',
+  noIndex = false,
+} = Astro.props;
+
+const siteURL = Astro.site ?? new URL('https://www.domi.or.id');
+const canonicalURL = new URL(Astro.url.pathname, siteURL).href;
+const socialImageURL = new URL('/android-chrome-512x512.png', siteURL).href;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f5f4ef" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="icon" href="/favicon.ico" />
+    {!noIndex && <link rel="canonical" href={canonicalURL} />}
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
-    <link rel="canonical" href="https://www.domi.or.id" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DOMI Group" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.domi.or.id" />
-    <meta property="og:image" content="/android-chrome-512x512.png" />
+    {!noIndex && <meta property="og:url" content={canonicalURL} />}
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:alt" content="DOMI Group logo" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/android-chrome-512x512.png" />
+    <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content="DOMI Group logo" />
     <meta name="generator" content={Astro.generator} />
   </head>
-  <body class="relative min-h-screen overflow-x-hidden">
-    <div class="fixed inset-0 z-[-1] bg-[size:6rem_6rem] bg-grid-pattern opacity-[0.04] pointer-events-none"></div>
-    <div class="fixed inset-0 z-[-1] bg-radial from-accent/[0.03] via-transparent to-transparent pointer-events-none"></div>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <slot />
   </body>
 </html>

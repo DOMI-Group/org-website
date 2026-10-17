@@ -1,98 +1,90 @@
 ---
 const links = [
-  { name: 'Expertise', href: '#expertise' },
-  { name: 'Stack', href: '#stack' },
-  { name: 'Collective', href: '#collective' },
+  { name: 'Focus', href: '#focus' },
+  { name: 'Technology', href: '#stack' },
+  { name: 'Community', href: '#community' },
   { name: 'Contact', href: '#contact' },
 ];
 ---
 
-<header class="fixed top-0 left-0 w-full z-50 h-20 transition-all duration-300 bg-surface/80 backdrop-blur-xl border-b border-border/50">
-  <div class="container mx-auto px-6 h-full flex justify-between items-center">
-    <a href="/" class="font-mono font-bold text-xl tracking-tighter hover:opacity-80 transition">
-      DOMI GROUP
+<header class="site-header">
+  <div class="site-shell site-header__inner">
+    <a class="brand" href="/" aria-label="DOMI Group home">
+      <span class="brand__mark">
+        <img src="/DOMI-Group-Logo.png" width="40" height="40" alt="" />
+      </span>
+      <span class="brand__name">DOMI <span>GROUP</span></span>
     </a>
-    <nav class="hidden md:flex items-center gap-4 lg:gap-8">
-      {links.map((link, index) => (
-        <a
-          href={link.href}
-          class="font-mono text-sm text-secondary hover:text-primary uppercase tracking-wider transition-colors duration-200"
-        >
-          <span class="text-muted mr-1.5 text-xs">0{index + 1}</span>
-          {link.name}
-        </a>
-      ))}
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {links.map((link) => <a href={link.href}>{link.name}</a>)}
     </nav>
+
     <button
-      id="menu-toggle"
-      class="md:hidden font-mono text-sm uppercase px-4 py-2 border border-border hover:border-border-hover text-secondary hover:text-primary transition-all duration-200 relative z-50"
+      class="menu-toggle"
+      data-menu-toggle
+      type="button"
+      aria-label="Open navigation"
+      aria-controls="mobile-navigation"
+      aria-expanded="false"
     >
-      <span id="btn-text">Menu</span>
+      <span data-menu-label>Menu</span>
+      <span class="menu-toggle__icon" aria-hidden="true"></span>
     </button>
   </div>
+
+  <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>
+    <div class="site-shell mobile-nav__inner">
+      {links.map((link, index) => (
+        <a href={link.href} data-menu-link>
+          <span class="mobile-nav__number" aria-hidden="true">0{index + 1}</span>
+          <span>{link.name}</span>
+        </a>
+      ))}
+    </div>
+  </nav>
 </header>
 
-<div
-  id="mobile-menu"
-  class="fixed inset-0 z-40 bg-background/95 backdrop-blur-2xl transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col justify-center px-8 pt-20"
->
-  <div class="flex flex-col gap-2">
-    {links.map((link, index) => (
-      <a
-        href={link.href}
-        class="mobile-link text-3xl sm:text-4xl font-bold text-primary/90 hover:text-accent py-4 border-b border-border/30 transition-all duration-300"
-      >
-        <span class="block font-mono text-xs text-accent mb-1">0{index + 1}</span>
-        {link.name}
-      </a>
-    ))}
-  </div>
-  <div class="mt-auto pb-12 pt-8 border-t border-border/30">
-    <p class="font-mono text-xs text-muted">EST. 2025 • NON-PROFIT</p>
-    <p class="text-secondary text-sm">Democratizing enterprise-grade infrastructure through open collaboration.</p>
-  </div>
-</div>
-
 <script>
-  const btn = document.getElementById('menu-toggle');
-  const btnText = document.getElementById('btn-text');
-  const menu = document.getElementById('mobile-menu');
-  const mobileLinks = document.querySelectorAll('.mobile-link');
-  let isOpen = false;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('#mobile-navigation');
+  const label = toggle?.querySelector<HTMLElement>('[data-menu-label]');
 
-  function toggleMenu() {
-    isOpen = !isOpen;
-    if (isOpen) {
-      menu?.classList.remove('translate-x-full');
-      menu?.classList.add('translate-x-0');
-      document.body.style.overflow = 'hidden';
-      if (btnText) btnText.textContent = 'Close';
-    } else {
-      menu?.classList.remove('translate-x-0');
-      menu?.classList.add('translate-x-full');
-      document.body.style.overflow = '';
-      if (btnText) btnText.textContent = 'Menu';
-    }
+  if (toggle && menu) {
+    const menuLinks = menu.querySelectorAll<HTMLAnchorElement>('[data-menu-link]');
+
+    const closeMenu = (restoreFocus = false) => {
+      if (menu.hidden) return;
+
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation');
+      if (label) label.textContent = 'Menu';
+
+      if (restoreFocus) toggle.focus();
+    };
+
+    const openMenu = () => {
+      if (!menu.hidden) return;
+
+      menu.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close navigation');
+      if (label) label.textContent = 'Close';
+      menuLinks[0]?.focus();
+    };
+
+    toggle.addEventListener('click', () => {
+      if (menu.hidden) openMenu();
+      else closeMenu(true);
+    });
+
+    menuLinks.forEach((link) => {
+      link.addEventListener('click', () => closeMenu(true));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu(true);
+    });
   }
-
-  btn?.addEventListener('click', toggleMenu);
-  mobileLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      if (isOpen) toggleMenu();
-    });
-  });
-
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetId = anchor.getAttribute('href');
-      if (!targetId || targetId === '#') return;
-      const el = document.querySelector(targetId);
-      if (el) {
-        const offset = 80;
-        const pos = el.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top: pos, behavior: 'smooth' });
-      }
-    });
-  });
 </script>

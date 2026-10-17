@@ -3,170 +3,154 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
-const capabilities = [
+const focusAreas = [
   {
-    index: '01',
-    title: 'System Architecture',
-    description: 'Implementation of resilient, scalable design patterns adapted for micro-environments without compromising on industry standards.',
+    number: '01',
+    title: 'Infrastructure and virtualization',
+    description:
+      'Building a clear understanding of the systems behind software, from homelab environments to larger infrastructure.',
   },
   {
-    index: '02',
-    title: 'Security Protocol',
-    description: 'Zero-trust principles, network segmentation, and robust access controls designed to safeguard data sovereignty.',
+    number: '02',
+    title: 'Security and networking',
+    description:
+      'Applying network segmentation, least-privilege access, and deliberate security boundaries instead of treating them as afterthoughts.',
   },
   {
-    index: '03',
-    title: 'Knowledge Exchange',
-    description: 'A decentralized network of experts collaborating to solve complex infrastructure challenges in real-time.',
+    number: '03',
+    title: 'Operations and shared knowledge',
+    description:
+      'Comparing tools, explaining technical decisions, and sharing practical lessons across an open engineering community.',
   },
 ];
 
-const coreTech = ['Kubernetes', 'Proxmox VE', 'TrueNAS Scale', 'Terraform', 'Ansible'];
-const appTech = ['Docker', 'Home Assistant', 'Prometheus', 'Grafana', 'pfSense'];
+const technologyGroups = [
+  {
+    title: 'Infrastructure and automation',
+    technologies: ['Kubernetes', 'Proxmox VE', 'TrueNAS SCALE', 'Terraform', 'Ansible'],
+  },
+  {
+    title: 'Services and operations',
+    technologies: ['Docker', 'Home Assistant', 'Prometheus', 'Grafana', 'pfSense'],
+  },
+];
 
 const contacts = [
-  { label: 'General Inquiries', email: 'contact@domi.or.id' },
-  { label: 'Technical Support', email: 'support@domi.or.id' },
+  { label: 'General inquiries', email: 'contact@domi.or.id' },
+  { label: 'Technical support', email: 'support@domi.or.id' },
   { label: 'Partnerships', email: 'partners@domi.or.id' },
 ];
 ---
 
-<Layout title="DOMI Group — Domestic Open Management Infrastructure">
+<Layout title="DOMI Group | Open Infrastructure Engineering">
   <Navbar />
 
-  <main>
-    <section id="hero" class="min-h-dvh flex flex-col justify-center px-6 pt-20 relative overflow-hidden">
-      <div class="absolute inset-0 z-0">
-        <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-accent/[0.06] rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-accent-secondary/[0.04] rounded-full blur-[100px]"></div>
+  <main id="main-content" tabindex="-1">
+    <section class="hero site-shell" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span> Open infrastructure community</p>
+      <h1 class="hero__title" id="hero-title">
+        Practical infrastructure.<span>Shared openly.</span>
+      </h1>
+      <p class="hero__intro">
+        DOMI Group brings people together around the systems that power software: virtualization,
+        networking, containers, security, and operations. We connect enterprise-minded engineering
+        with the curiosity and hands-on work of the homelab community.
+      </p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#focus">Explore our focus <span aria-hidden="true">↓</span></a>
+        <a
+          class="button button--secondary"
+          href="https://github.com/DOMI-Group"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit GitHub <span aria-hidden="true">↗</span>
+        </a>
       </div>
+      <p class="hero__footnote">Open tools. Thoughtful systems. Knowledge worth sharing.</p>
+    </section>
 
-      <div class="container mx-auto max-w-6xl relative z-10">
-        <div class="font-mono text-accent text-sm mb-8 flex items-center gap-3 animate-fade-in">
-          <span class="w-2 h-2 bg-accent rounded-full animate-glow-pulse"></span>
-          <span class="tracking-wider">EST. 2025 • NON-PROFIT INITIATIVE</span>
+    <section class="section" id="focus" aria-labelledby="focus-title">
+      <div class="site-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Areas of focus</p>
+          <h2 id="focus-title">The work behind reliable systems.</h2>
+          <p>
+            Good infrastructure is more than a list of tools. It comes from understanding trade-offs,
+            setting clear boundaries, and making systems easier to operate and learn from.
+          </p>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-7xl 2xl:text-8xl font-bold leading-[1.05] mb-8 tracking-tight animate-fade-in" style="animation-delay: 0.15s;">
-          Democratizing<br />
-          <span class="text-gradient">Enterprise Grade</span><br />
-          Infrastructure.
-        </h1>
-
-        <p class="text-secondary text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed animate-fade-in" style="animation-delay: 0.3s;">
-          DOMI Group is an open collective where professionals and enthusiasts converge.
-          We bridge the gap between corporate datacenter standards and personal
-          homelab environments through rigorous engineering and shared knowledge.
-        </p>
-
-        <div class="flex flex-col sm:flex-row gap-4 mt-10 animate-fade-in" style="animation-delay: 0.45s;">
-          <a href="#collective" class="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-accent hover:bg-accent/90 text-white font-mono text-sm uppercase tracking-wider transition-all duration-300 rounded-lg">
-            Join the Collective
-            <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
-          </a>
-          <a href="#expertise" class="inline-flex items-center justify-center gap-3 px-8 py-4 border border-border hover:border-border-hover text-secondary hover:text-primary font-mono text-sm uppercase tracking-wider transition-all duration-300 rounded-lg">
-            Explore
-          </a>
+        <div class="focus-grid">
+          {focusAreas.map((area) => (
+            <article class="focus-item">
+              <span class="focus-item__number">{area.number}</span>
+              <h3>{area.title}</h3>
+              <p>{area.description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
 
-    <section id="expertise" class="py-20 sm:py-24 md:py-32 px-6 border-t border-border">
-      <div class="container mx-auto max-w-6xl">
-        <div class="mb-12 md:mb-16 animate-on-scroll">
-          <span class="font-mono text-xs text-muted uppercase tracking-widest block mb-4">What We Do</span>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">Strategic Capabilities</h2>
+    <section class="section technology-section" id="stack" aria-labelledby="stack-title">
+      <div class="site-shell technology-layout">
+        <div class="section-heading technology-heading">
+          <p class="eyebrow">Tools and platforms</p>
+          <h2 id="stack-title">Technology is a means, not the mission.</h2>
+          <p>
+            The current toolkit spans infrastructure, automation, self-hosted services, networking,
+            and observability. The right choice depends on the problem and the environment.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-border/50 border border-border rounded-xl overflow-hidden">
-          {capabilities.map((cap, i) => (
-            <div class={`bg-surface p-8 sm:p-10 md:p-12 hover:bg-surface-elevated transition-all duration-500 group animate-on-scroll stagger-${i + 1}`}>
-              <span class="font-mono text-accent text-lg mb-8 block opacity-60 group-hover:opacity-100 transition-opacity duration-300">[{cap.index}]</span>
-              <h3 class="text-xl font-bold mb-4 text-primary group-hover:text-accent transition-colors duration-300">{cap.title}</h3>
-              <p class="text-secondary text-sm leading-relaxed mb-0">{cap.description}</p>
+        <div class="technology-groups">
+          {technologyGroups.map((group) => (
+            <div class="technology-group">
+              <h3>{group.title}</h3>
+              <ul class="technology-list">
+                {group.technologies.map((technology) => <li>{technology}</li>)}
+              </ul>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <section id="stack" class="py-20 sm:py-24 md:py-32 px-6 border-t border-border bg-surface/30">
-      <div class="container mx-auto max-w-6xl">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-          <div class="animate-on-scroll">
-            <span class="font-mono text-xs text-muted uppercase tracking-widest block mb-4">Our Toolkit</span>
-            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6">Technology Stack</h2>
-            <p class="text-secondary leading-relaxed text-base md:text-lg">
-              Our operational ecosystem utilizes best-in-class open source technologies.
-              We focus on tools that provide transparency, control, and extensibility.
-            </p>
-          </div>
-
-          <div class="space-y-10 animate-on-scroll stagger-2">
-            <div>
-              <h3 class="font-mono text-xs text-muted uppercase tracking-widest mb-5 border-b border-border pb-3">Core Infrastructure</h3>
-              <div class="flex flex-wrap gap-3">
-                {coreTech.map((tech) => (
-                  <span class="px-4 py-2 border border-border text-sm text-secondary rounded-full hover:border-accent/50 hover:text-primary hover:bg-accent/5 cursor-default transition-all duration-300">{tech}</span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 class="font-mono text-xs text-muted uppercase tracking-widest mb-5 border-b border-border pb-3">Application Layer</h3>
-              <div class="flex flex-wrap gap-3">
-                {appTech.map((tech) => (
-                  <span class="px-4 py-2 border border-border text-sm text-secondary rounded-full hover:border-accent/50 hover:text-primary hover:bg-accent/5 cursor-default transition-all duration-300">{tech}</span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="collective" class="border-t border-border">
-      <div class="grid grid-cols-1 lg:grid-cols-2">
-        <div class="p-8 sm:p-12 md:p-16 lg:p-12 xl:p-24 border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-center">
-          <div class="animate-on-scroll">
-            <span class="font-mono text-xs text-muted uppercase tracking-widest block mb-4">Community</span>
-            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6">The Collective</h2>
-            <p class="text-secondary mb-10 text-base md:text-lg leading-relaxed">
-              DOMI Group operates without barriers. No fees, no mandatory sign-ups.
-              Just a shared commitment to engineering excellence.
-            </p>
-
-            <a href="https://github.com/DOMI-Group" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-between w-full sm:w-max sm:min-w-[280px] md:min-w-[320px] lg:min-w-[280px] xl:min-w-[320px] p-5 border border-border rounded-xl hover:border-accent/40 hover:bg-accent/5 transition-all duration-300">
-              <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
-                  <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                </div>
-                <span class="font-mono font-bold text-primary">GitHub Organization</span>
-              </div>
-              <span class="text-secondary group-hover:text-accent group-hover:translate-x-1 transition-all duration-300">→</span>
-            </a>
-          </div>
+    <section class="community-section" id="community" aria-labelledby="community-title">
+      <div class="site-shell community-layout">
+        <div class="community-copy">
+          <p class="eyebrow eyebrow--inverse">The collective</p>
+          <h2 id="community-title">Open by design.<br />Better through exchange.</h2>
+          <p>
+            DOMI Group is a non-profit initiative built around open collaboration. There are no fees
+            or mandatory sign-ups. Start by exploring our GitHub organization, then take part in the
+            work and conversations that fit your interests.
+          </p>
+          <a
+            class="community-link"
+            href="https://github.com/DOMI-Group"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Explore DOMI on GitHub <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
-        <div id="contact" class="bg-surface/30">
-          <div class="h-full flex flex-col">
-            <div class="p-8 sm:p-12 md:p-16 lg:p-12 xl:p-24 lg:pb-12 xl:pb-12 animate-on-scroll">
-              <span class="font-mono text-xs text-muted uppercase tracking-widest block mb-4">Get in Touch</span>
-              <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-2">Communications</h2>
-              <p class="text-secondary text-sm">Direct engineering channels.</p>
-            </div>
-
-            <div class="flex-1 flex flex-col">
-              {contacts.map((contact, i) => (
-                <a href={`mailto:${contact.email}`} class={`flex-1 px-8 sm:px-12 md:px-16 lg:px-12 xl:px-24 py-6 border-t border-border/50 flex items-center justify-between hover:bg-surface-elevated transition-all duration-300 group animate-on-scroll stagger-${i + 1}`}>
-                  <div class="flex flex-col overflow-hidden mr-4">
-                    <h3 class="font-mono text-xs text-muted uppercase tracking-wider mb-1.5">{contact.label}</h3>
-                    <span class="text-lg sm:text-xl font-medium text-primary truncate inline-block w-full">{contact.email}</span>
-                  </div>
-                  <span class="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 text-accent text-lg">↗</span>
-                </a>
-              ))}
-            </div>
+        <div class="contact-panel" id="contact" aria-labelledby="contact-title">
+          <p class="eyebrow eyebrow--inverse">Get in touch</p>
+          <h2 id="contact-title">Start a conversation.</h2>
+          <p class="contact-panel__intro">Choose the channel that best fits your question.</p>
+          <div class="contact-list">
+            {contacts.map((contact) => (
+              <a class="contact-link" href={`mailto:${contact.email}`}>
+                <span>
+                  <span class="contact-link__label">{contact.label}</span>
+                  <span class="contact-link__email">{contact.email}</span>
+                </span>
+                <span class="contact-link__arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
           </div>
         </div>
       </div>
@@ -175,20 +159,3 @@ const contacts = [
 
   <Footer />
 </Layout>
-
-<script>
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    },
-    { rootMargin: '0px 0px -60px 0px', threshold: 0.1 }
-  );
-
-  document.querySelectorAll('.animate-on-scroll').forEach((el) => {
-    observer.observe(el);
-  });
-</script>
