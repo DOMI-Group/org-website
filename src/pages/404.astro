@@ -1,33 +1,43 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 ---
 
 <Layout
-  title="Page not found | DOMI Group"
-  description="The page you requested could not be found. Return to the DOMI Group homepage."
+  title="404 — Page not found | DOMI Group"
+  description="Nothing is hosted at this URL. Return to the DOMI Group homepage."
   noIndex={true}
 >
-  <header class="site-header">
-    <div class="site-shell site-header__inner">
-      <a class="brand" href="/" aria-label="DOMI Group home">
-        <span class="brand__mark">
-          <img src="/DOMI-Group-Logo.png" width="40" height="40" alt="" />
-        </span>
-        <span class="brand__name">DOMI <span>GROUP</span></span>
-      </a>
-    </div>
-  </header>
+  <Navbar />
 
   <main class="error-page site-shell" id="main-content" tabindex="-1">
-    <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span> Error 404</p>
-    <h1 class="hero__title">This page isn't here.<span>Let's get you back.</span></h1>
+    <p class="eyebrow">
+      <span class="eyebrow__rule" aria-hidden="true"></span>
+      <span>Error 404</span>
+    </p>
+    <h1 class="hero__title">
+      Nothing at this URL.
+      <span>Check the path or head back.</span>
+    </h1>
     <p class="hero__intro">
-      The address may be incorrect or the page may have moved. The DOMI Group homepage is a good
-      place to start again.
+      The link may be outdated or mistyped. You can return to the main page or check our
+      repositories on GitHub.
     </p>
     <div class="hero__actions">
-      <a class="button button--primary" href="/">Return to homepage <span aria-hidden="true">→</span></a>
+      <a class="button button--primary" href="/">
+        <span>Back to home</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a
+        class="button button--secondary"
+        href="https://github.com/DOMI-Group"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>GitHub</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </main>
 
@@ -36,7 +46,7 @@ import Footer from '../components/Footer.astro';
 
 <style>
   .error-page {
-    min-height: min(70vh, 46rem);
-    padding-block: clamp(5.5rem, 12vw, 9rem);
+    min-height: min(70vh, 42rem);
+    padding-block: clamp(5rem, 11vw, 8.5rem);
   }
 </style>

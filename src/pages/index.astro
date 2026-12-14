@@ -3,90 +3,127 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
+const collectiveFacts = [
+  { label: 'Format', value: 'Non-profit, community-run' },
+  { label: 'Access', value: 'Open repos, no membership fees' },
+  { label: 'Scope', value: 'Homelabs, networks, self-hosting' },
+  { label: 'Base', value: 'Indonesia / Remote' },
+];
+
 const focusAreas = [
   {
-    number: '01',
-    title: 'Infrastructure and virtualization',
+    code: '01 / SYSTEMS',
+    title: 'Virtualization and homelab builds',
     description:
-      'Building a clear understanding of the systems behind software, from homelab environments to larger infrastructure.',
+      'Running hypervisors on spare hardware, testing storage layouts, and figuring out what actually holds up under real workloads.',
   },
   {
-    number: '02',
-    title: 'Security and networking',
+    code: '02 / NETWORK',
+    title: 'Segmentation and access control',
     description:
-      'Applying network segmentation, least-privilege access, and deliberate security boundaries instead of treating them as afterthoughts.',
+      'VLANs, WireGuard tunnels, firewall rules, and local DNS filtering set up from the start rather than bolted on later.',
   },
   {
-    number: '03',
-    title: 'Operations and shared knowledge',
+    code: '03 / OPS',
+    title: 'Runbooks and honest postmortems',
     description:
-      'Comparing tools, explaining technical decisions, and sharing practical lessons across an open engineering community.',
+      'Sharing Ansible playbooks, Compose files, and lessons from broken upgrades so others do not hit the same wall.',
   },
 ];
 
 const technologyGroups = [
   {
-    title: 'Infrastructure and automation',
+    title: 'Compute and provisioning',
     technologies: ['Kubernetes', 'Proxmox VE', 'TrueNAS SCALE', 'Terraform', 'Ansible'],
   },
   {
-    title: 'Services and operations',
-    technologies: ['Docker', 'Home Assistant', 'Prometheus', 'Grafana', 'pfSense'],
+    title: 'Services, routing and telemetry',
+    technologies: ['Docker', 'pfSense', 'Home Assistant', 'Prometheus', 'Grafana'],
   },
 ];
 
 const contacts = [
-  { label: 'General inquiries', email: 'contact@domi.or.id' },
-  { label: 'Technical support', email: 'support@domi.or.id' },
-  { label: 'Partnerships', email: 'partners@domi.or.id' },
+  { label: 'General', email: 'contact@domi.or.id' },
+  { label: 'Technical', email: 'support@domi.or.id' },
+  { label: 'Collaboration', email: 'partners@domi.or.id' },
 ];
 ---
 
-<Layout title="DOMI Group | Open Infrastructure Engineering">
+<Layout title="DOMI Group | Open Infrastructure Community">
   <Navbar />
 
   <main id="main-content" tabindex="-1">
     <section class="hero site-shell" aria-labelledby="hero-title">
-      <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span> Open infrastructure community</p>
-      <h1 class="hero__title" id="hero-title">
-        Practical infrastructure.<span>Shared openly.</span>
-      </h1>
-      <p class="hero__intro">
-        DOMI Group brings people together around the systems that power software: virtualization,
-        networking, containers, security, and operations. We connect enterprise-minded engineering
-        with the curiosity and hands-on work of the homelab community.
-      </p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="#focus">Explore our focus <span aria-hidden="true">↓</span></a>
-        <a
-          class="button button--secondary"
-          href="https://github.com/DOMI-Group"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit GitHub <span aria-hidden="true">↗</span>
-        </a>
+      <div class="hero__grid">
+        <div class="hero__main">
+          <p class="eyebrow">
+            <span class="eyebrow__rule" aria-hidden="true"></span>
+            <span>Open infrastructure collective</span>
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            Systems built at home,
+            <span>documented in the open.</span>
+          </h1>
+          <p class="hero__intro">
+            DOMI Group is a community of sysadmins, homelab builders, and tinkerers comparing notes
+            on virtualization, networking, self-hosting, and day-two operations. We publish our
+            setups, postmortems, and configs without paywalls.
+          </p>
+          <div class="hero__actions">
+            <a
+              class="button button--primary"
+              href="https://github.com/DOMI-Group"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>GitHub organization</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button--secondary" href="#focus">
+              <span>What we work on</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero__ledger" aria-label="Collective overview">
+          <div class="hero__ledger-header">
+            <span>Collective notes</span>
+            <span class="hero__status-dot" aria-hidden="true"></span>
+          </div>
+          <dl class="ledger-list">
+            {collectiveFacts.map((item) => (
+              <div class="ledger-list__row">
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
       </div>
-      <p class="hero__footnote">Open tools. Thoughtful systems. Knowledge worth sharing.</p>
     </section>
 
     <section class="section" id="focus" aria-labelledby="focus-title">
       <div class="site-shell">
-        <div class="section-heading">
-          <p class="eyebrow">Areas of focus</p>
-          <h2 id="focus-title">The work behind reliable systems.</h2>
-          <p>
-            Good infrastructure is more than a list of tools. It comes from understanding trade-offs,
-            setting clear boundaries, and making systems easier to operate and learn from.
+        <div class="section-header-split">
+          <div class="section-heading">
+            <p class="eyebrow">What we work on</p>
+            <h2 id="focus-title">Where most of our time goes.</h2>
+          </div>
+          <p class="section-lead">
+            Less time chasing shiny stacks, more time figuring out how to keep boxes running
+            cleanly, segmented, and easy to rebuild when hardware fails.
           </p>
         </div>
 
-        <div class="focus-grid">
+        <div class="focus-ledger">
           {focusAreas.map((area) => (
-            <article class="focus-item">
-              <span class="focus-item__number">{area.number}</span>
-              <h3>{area.title}</h3>
-              <p>{area.description}</p>
+            <article class="focus-row">
+              <div class="focus-row__meta">
+                <span class="focus-row__code">{area.code}</span>
+                <h3>{area.title}</h3>
+              </div>
+              <p class="focus-row__desc">{area.description}</p>
             </article>
           ))}
         </div>
@@ -96,20 +133,22 @@ const contacts = [
     <section class="section technology-section" id="stack" aria-labelledby="stack-title">
       <div class="site-shell technology-layout">
         <div class="section-heading technology-heading">
-          <p class="eyebrow">Tools and platforms</p>
-          <h2 id="stack-title">Technology is a means, not the mission.</h2>
+          <p class="eyebrow">Common stack</p>
+          <h2 id="stack-title">Tools we reach for.</h2>
           <p>
-            The current toolkit spans infrastructure, automation, self-hosted services, networking,
-            and observability. The right choice depends on the problem and the environment.
+            Nothing here is mandatory. These are the platforms that show up most often across member
+            racks, VPS nodes, and home servers.
           </p>
         </div>
 
         <div class="technology-groups">
           {technologyGroups.map((group) => (
-            <div class="technology-group">
+            <div class="technology-card">
               <h3>{group.title}</h3>
-              <ul class="technology-list">
-                {group.technologies.map((technology) => <li>{technology}</li>)}
+              <ul class="technology-chips">
+                {group.technologies.map((technology) => (
+                  <li>{technology}</li>
+                ))}
               </ul>
             </div>
           ))}
@@ -120,12 +159,11 @@ const contacts = [
     <section class="community-section" id="community" aria-labelledby="community-title">
       <div class="site-shell community-layout">
         <div class="community-copy">
-          <p class="eyebrow eyebrow--inverse">The collective</p>
-          <h2 id="community-title">Open by design.<br />Better through exchange.</h2>
+          <p class="eyebrow">Join in</p>
+          <h2 id="community-title">No forms. Just show up.</h2>
           <p>
-            DOMI Group is a non-profit initiative built around open collaboration. There are no fees
-            or mandatory sign-ups. Start by exploring our GitHub organization, then take part in the
-            work and conversations that fit your interests.
+            There are no dues or application gates. Browse the repositories on GitHub, open an issue
+            when something breaks, or share a config that saved you an afternoon.
           </p>
           <a
             class="community-link"
@@ -133,14 +171,14 @@ const contacts = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            Explore DOMI on GitHub <span aria-hidden="true">↗</span>
+            <span>github.com/DOMI-Group</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
 
         <div class="contact-panel" id="contact" aria-labelledby="contact-title">
-          <p class="eyebrow eyebrow--inverse">Get in touch</p>
-          <h2 id="contact-title">Start a conversation.</h2>
-          <p class="contact-panel__intro">Choose the channel that best fits your question.</p>
+          <p class="eyebrow">Direct email</p>
+          <h2 id="contact-title">Reach the maintainers.</h2>
           <div class="contact-list">
             {contacts.map((contact) => (
               <a class="contact-link" href={`mailto:${contact.email}`}>
@@ -148,7 +186,9 @@ const contacts = [
                   <span class="contact-link__label">{contact.label}</span>
                   <span class="contact-link__email">{contact.email}</span>
                 </span>
-                <span class="contact-link__arrow" aria-hidden="true">↗</span>
+                <span class="contact-link__arrow" aria-hidden="true">
+                  ↗
+                </span>
               </a>
             ))}
           </div>

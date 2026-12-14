@@ -1,9 +1,9 @@
 ---
 const links = [
-  { name: 'Focus', href: '#focus' },
-  { name: 'Technology', href: '#stack' },
-  { name: 'Community', href: '#community' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Work', href: '/#focus' },
+  { name: 'Tooling', href: '/#stack' },
+  { name: 'Community', href: '/#community' },
+  { name: 'Contact', href: '/#contact' },
 ];
 ---
 
@@ -11,13 +11,26 @@ const links = [
   <div class="site-shell site-header__inner">
     <a class="brand" href="/" aria-label="DOMI Group home">
       <span class="brand__mark">
-        <img src="/DOMI-Group-Logo.png" width="40" height="40" alt="" />
+        <img src="/DOMI-Group-Logo.png" width="36" height="36" alt="" />
       </span>
-      <span class="brand__name">DOMI <span>GROUP</span></span>
+      <span class="brand__name">
+        DOMI<span> Group</span>
+      </span>
     </a>
 
     <nav class="desktop-nav" aria-label="Main navigation">
-      {links.map((link) => <a href={link.href}>{link.name}</a>)}
+      {links.map((link) => (
+        <a href={link.href}>{link.name}</a>
+      ))}
+      <a
+        class="desktop-nav__ext"
+        href="https://github.com/DOMI-Group"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>GitHub</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </nav>
 
     <button
@@ -37,10 +50,23 @@ const links = [
     <div class="site-shell mobile-nav__inner">
       {links.map((link, index) => (
         <a href={link.href} data-menu-link>
-          <span class="mobile-nav__number" aria-hidden="true">0{index + 1}</span>
+          <span class="mobile-nav__number" aria-hidden="true">
+            0{index + 1}
+          </span>
           <span>{link.name}</span>
         </a>
       ))}
+      <a
+        href="https://github.com/DOMI-Group"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-menu-link
+      >
+        <span class="mobile-nav__number" aria-hidden="true">
+          05
+        </span>
+        <span>GitHub</span>
+      </a>
     </div>
   </nav>
 </header>
@@ -80,7 +106,7 @@ const links = [
     });
 
     menuLinks.forEach((link) => {
-      link.addEventListener('click', () => closeMenu(true));
+      link.addEventListener('click', () => closeMenu(false));
     });
 
     document.addEventListener('keydown', (event) => {
